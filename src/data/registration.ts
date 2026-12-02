@@ -34,6 +34,8 @@ export interface RegistrationForm {
   courseId: string; // the course in courses.ts
   title: string;
   intro: string[];
+  /** Highlighted announcement shown above the form (e.g. limited spaces); remove it to hide the box */
+  notice?: { heading: string; text: string[] };
   /** Used while the Google Sheet isn't connected (PUBLIC_SHEET_API_URL empty) */
   googleFormUrl: string;
   /** At least one of these must be filled in */
@@ -54,6 +56,12 @@ export const registrationForms: RegistrationForm[] = [
       'Regular registration: 1 November – 31 December 2026. Late registration: 1–10 January 2027, subject to availability.',
       'Limited to approximately 75 participants. Offered by the Willpower Institute Foundation, Luangphor Viriyang Sirintharo.',
     ],
+    notice: {
+      heading: 'Important Registration Notice',
+      text: [
+        'As of 1 December 2026, only a limited number of spaces remain. Registration will close soon once maximum capacity is reached. We encourage you to complete and submit your application within the next few days.',
+      ],
+    },
     googleFormUrl: 'https://forms.gle/sPF3JG52DH9VHdRw5',
     sections: [
       {

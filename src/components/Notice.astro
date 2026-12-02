@@ -1,0 +1,35 @@
+---
+/**
+ * A highlighted announcement (e.g. "Limited spaces remaining"), shown on a course and on its form.
+ * The text comes from `notice` in src/data/courses.ts or src/data/registration.ts; remove it there to hide the box.
+ */
+interface Props {
+  notice: { heading: string; text: string[] };
+}
+
+const { notice } = Astro.props;
+---
+
+<div class="notice" role="note">
+  <p class="notice__heading"><span aria-hidden="true">⚠️ </span>{notice.heading}</p>
+  {notice.text.map((p) => <p>{p}</p>)}
+</div>
+
+<style>
+  .notice {
+    padding: 14px 18px;
+    margin: 0 0 24px;
+    background: #f9efe9;
+    border-left: 2px solid var(--lacquer);
+    color: var(--lacquer);
+  }
+  .notice p {
+    margin: 0 0 8px;
+  }
+  .notice p:last-child {
+    margin-bottom: 0;
+  }
+  .notice__heading {
+    font-weight: 600;
+  }
+</style>

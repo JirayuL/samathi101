@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import type { Course } from '../data/courses';
 import Button from './Button.astro';
+import Notice from './Notice.astro';
 
 interface Props {
   course: Course;
@@ -72,6 +73,8 @@ const media = await Promise.all(
         )
       }
       <h2 class="course__title">{course.title}</h2>
+
+      {course.notice && <Notice notice={course.notice} />}
 
       {course.paragraphs?.map((p) => <p>{p}</p>)}
 
