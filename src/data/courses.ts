@@ -46,6 +46,8 @@ export interface Course {
   sections?: { heading: string; text?: string; items?: string[] }[];
   links?: { label: string; href: string }[];
   enrollNote?: string;
+  /** Highlighted announcement shown under the title (e.g. limited spaces); remove it to hide the box */
+  notice?: { heading: string; text: string[] };
   closedNote?: {
     text: string[];
     options?: { heading: string; detail?: string; linkLabel?: string; linkHref?: string }[];
@@ -166,6 +168,13 @@ export const courses: Course[] = [
     summary: ['Online, 23 January – 27 June 2027', 'Register 1 November – 31 December 2026', 'Free, about 75 spaces'],
     title: 'FREE Online Meditation Instructor Course (6 Months) | MIC Online Batch 1, 2027',
     status: 'open',
+    notice: {
+      heading: 'Registration Update – Limited Spaces Remaining',
+      text: [
+        'As of 1 December 2026, we are approaching our maximum capacity and will be closing registration soon.',
+        'If you are still considering joining MIC Online – Batch 1 (2027), we encourage you to submit your application within the next few days while spaces are still available.',
+      ],
+    },
     images: [
       {
         src: micOnline,
