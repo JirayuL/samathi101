@@ -169,10 +169,12 @@ export const courses: Course[] = [
     title: 'FREE Online Meditation Instructor Course (6 Months) | MIC Online Batch 1, 2027',
     status: 'open',
     notice: {
-      heading: 'Registration Update – Limited Spaces Remaining',
+      heading: 'Registration Update – Registration Closed Except for US Participants',
       text: [
-        'As of 1 December 2026, we are approaching our maximum capacity and will be closing registration soon.',
-        'If you are still considering joining MIC Online – Batch 1 (2027), we encourage you to submit your application within the next few days while spaces are still available.',
+        'As of 9 December 2026, we have reached our capacity for the Bangkok-time sessions of MIC Online – Batch 1 (2027). Registration is now closed for participants in Thailand and the rest of the world, except the United States.',
+        'Registration remains open for US participants attending the following session:',
+        'Saturday, 17:00–18:30 Los Angeles time (PT)',
+        'Thank you for your overwhelming interest in the course.',
       ],
     },
     images: [

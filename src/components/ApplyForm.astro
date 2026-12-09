@@ -76,17 +76,24 @@ const columns = form.sections.flatMap((s) => s.fields.map((f) => ({ name: f.name
                         {f.help.map((line) => <p>{line}</p>)}
                       </div>
                     )}
-                    {f.options?.map((opt) => (
-                      <label class="choice">
-                        <input
-                          type={f.type}
-                          name={f.name}
-                          value={opt}
-                          required={f.required && (f.type === 'radio' || f.options?.length === 1)}
-                        />
-                        <span>{opt}</span>
-                      </label>
-                    ))}
+                    {f.options?.map((opt) => {
+                      const full = f.disabledOptions?.includes(opt);
+                      return (
+                        <label class={`choice${full ? ' choice--full' : ''}`}>
+                          <input
+                            type={f.type}
+                            name={f.name}
+                            value={opt}
+                            required={!full && f.required && (f.type === 'radio' || f.options?.length === 1)}
+                            disabled={full}
+                          />
+                          <span>
+                            {opt}
+                            {full && <span class="choice__full"> — Full</span>}
+                          </span>
+                        </label>
+                      );
+                    })}
                     {f.other && (
                       <label class="choice choice--other">
                         <input type={f.type} name={f.name} value="__other__" required={f.required && f.type === 'radio'} data-other />
@@ -458,6 +465,17 @@ const columns = form.sections.flatMap((s) => s.fields.map((f) => ({ name: f.name
     flex: 1 1 200px;
     width: auto;
     padding-block: 7px;
+  }
+  .choice--full,
+  .choice--full input {
+    cursor: default;
+  }
+  .choice--full > span {
+    color: var(--forest-soft);
+  }
+  .choice__full {
+    color: var(--lacquer);
+    font-weight: 600;
   }
   .apply__trap {
     position: absolute;
