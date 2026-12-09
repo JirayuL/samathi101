@@ -53,7 +53,7 @@ MIC Online 2027 registration (the course being promoted):
 
 - If not done yet: update the **test** script to the latest `Code.gs` and `appsscript.json` (registration opening date, "Verify you are human" check), approve the new permission, and give it the Script Property `ALLOW_BEFORE_OPENING` = `yes`, so the client can try the form before 1 November (`apps-script/README.md`).
 - The "Verify you are human" check shows on the form but isn't enforced yet: the review site sends to the test script, which has no `TURNSTILE_SECRET`. The live script gets it ("Going live", step 2).
-- The live spreadsheet is, for now, Gear's "Samathi 101 registrations", with its own deployment of the script. Later, move it to the foundation's Google account, so the email copies come from the foundation and the data stays with it.
+- **Done (19 Nov 2026):** the live spreadsheet and its Apps Script deployment now live on the foundation's Google account (`wif.meditation@gmail.com`), so the email copies come from the foundation and the data stays with it. Caution for any redeploy: `appsscript.json` sets `executeAs: USER_DEPLOYING`, so whoever clicks **Deploy** becomes the sender — deploy from a browser signed in **only** as the foundation account, or the confirmation emails revert to the deploying account.
 
 GitHub and Analytics:
 
@@ -189,7 +189,7 @@ The site goes live in three steps, each one checked before the next. The deploy 
 
 ### 2. Live Sheet (when the client approves)
 
-- [ ] In the live spreadsheet (for now "Samathi 101 registrations"): set up the script (`apps-script/README.md`) with the Script Property `TURNSTILE_SECRET` = the Turnstile widget's **secret key**, and **without** `ALLOW_BEFORE_OPENING`.
+- [ ] In the live spreadsheet (the foundation's "Samathi 101 registrations", now on `wif.meditation@gmail.com`): set up the script (`apps-script/README.md`) with the Script Property `TURNSTILE_SECRET` = the Turnstile widget's **secret key**, and **without** `ALLOW_BEFORE_OPENING`. Deploy while signed in **only** as that account (`executeAs: USER_DEPLOYING` makes the deploying account the sender).
 - [ ] Change the secret `PUBLIC_SHEET_API_URL` to the **live** script's URL, then run the deploy bot again.
 - [ ] Before 1 November the form says "opens on 1 November 2026"; from then on it takes applications. Send one marked TEST, check the row and the email copy, then delete the row.
 - [ ] Delete the test rows in the TEST sheet.
