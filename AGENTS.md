@@ -166,7 +166,7 @@ MIC Online 2027 registration (the course being promoted):
 
 - If not done yet: update the **test** script to the latest `Code.gs` and `appsscript.json` (registration opening date, "Verify you are human" check), approve the new permission, and give it the Script Property `ALLOW_BEFORE_OPENING` = `yes`, so the client can try the form before 1 November (`apps-script/README.md`).
 - The "Verify you are human" check shows on the form but isn't enforced yet: the review site sends to the test script, which has no `TURNSTILE_SECRET`. The live script gets it (README → "Going live", step 2).
-- The live spreadsheet is, for now, Gear's "Samathi 101 registrations", with its own deployment of the script. Later, move it to the foundation's Google account, so the email copies come from the foundation and the data stays with it.
+- **Done (19 Nov 2026):** the live spreadsheet and its Apps Script deployment now live on the foundation's Google account (`wif.meditation@gmail.com`), so the email copies come from the foundation and the data stays with it. Caution for any redeploy: `appsscript.json` sets `executeAs: USER_DEPLOYING`, so whoever clicks **Deploy** becomes the sender — deploy from a browser signed in **only** as the foundation account, or the confirmation emails revert to the deploying account.
 
 GitHub and Analytics:
 
