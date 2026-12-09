@@ -18,6 +18,7 @@ export interface Field {
   type: FieldType;
   required?: boolean;
   options?: string[];
+  disabledOptions?: string[]; // options shown greyed out and marked "Full" — present but not selectable (e.g. a session at capacity)
   other?: boolean;
   help?: string[]; // lines shown under the question
 }
@@ -57,9 +58,12 @@ export const registrationForms: RegistrationForm[] = [
       'Limited to approximately 75 participants. Offered by the Willpower Institute Foundation, Luangphor Viriyang Sirintharo.',
     ],
     notice: {
-      heading: 'Important Registration Notice',
+      heading: 'Registration Update – Registration Closed Except for US Participants',
       text: [
-        'As of 1 December 2026, only a limited number of spaces remain. Registration will close soon once maximum capacity is reached. We encourage you to complete and submit your application within the next few days.',
+        'As of 9 December 2026, we have reached our capacity for the Bangkok-time sessions of MIC Online – Batch 1 (2027). Registration is now closed for participants in Thailand and the rest of the world, except the United States.',
+        'Registration remains open for US participants attending the following session:',
+        'Saturday, 17:00–18:30 Los Angeles time (PT)',
+        'Thank you for your overwhelming interest in the course.',
       ],
     },
     googleFormUrl: 'https://forms.gle/sPF3JG52DH9VHdRw5',
@@ -91,6 +95,11 @@ export const registrationForms: RegistrationForm[] = [
               'Saturday evenings from 19:30–21:00 Bangkok time (UTC+7)',
               'Sunday mornings from 10:00–11:30, Bangkok time (UTC+7)',
               'Saturdays from 17:00–18:30, Los Angeles time (PT), for USA participants',
+            ],
+            // The two Bangkok-time sessions reached capacity on 9 Dec 2026: shown but not selectable.
+            disabledOptions: [
+              'Saturday evenings from 19:30–21:00 Bangkok time (UTC+7)',
+              'Sunday mornings from 10:00–11:30, Bangkok time (UTC+7)',
             ],
           },
         ],
